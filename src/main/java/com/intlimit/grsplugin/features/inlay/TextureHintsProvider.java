@@ -12,7 +12,6 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import javax.swing.*;
 
-import com.intellij.openapi.progress.ProcessCanceledException;
 import org.apache.commons.lang3.tuple.Pair;
 import org.eclipse.lsp4j.TextDocumentIdentifier;
 import org.jetbrains.annotations.Nls;
@@ -24,6 +23,7 @@ import com.intellij.codeInsight.hints.*;
 import com.intellij.codeInsight.hints.presentation.PresentationFactory;
 import com.intellij.lang.Language;
 import com.intellij.openapi.editor.Editor;
+import com.intellij.openapi.progress.ProcessCanceledException;
 import com.intellij.openapi.vfs.VirtualFile;
 import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiFile;
