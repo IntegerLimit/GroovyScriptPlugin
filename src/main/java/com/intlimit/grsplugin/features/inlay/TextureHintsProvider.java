@@ -1,7 +1,7 @@
 package com.intlimit.grsplugin.features.inlay;
 
+import static com.redhat.devtools.lsp4ij.internal.CompletableFutures.awaitWithCheckCanceled;
 import static com.redhat.devtools.lsp4ij.internal.CompletableFutures.isDoneNormally;
-import static com.redhat.devtools.lsp4ij.internal.CompletableFutures.waitUntilDone;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -12,6 +12,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import javax.swing.*;
 
+import com.intellij.openapi.progress.ProcessCanceledException;
 import org.apache.commons.lang3.tuple.Pair;
 import org.eclipse.lsp4j.TextDocumentIdentifier;
 import org.jetbrains.annotations.Nls;
@@ -22,7 +23,6 @@ import org.jetbrains.plugins.groovy.GroovyLanguage;
 import com.intellij.codeInsight.hints.*;
 import com.intellij.codeInsight.hints.presentation.PresentationFactory;
 import com.intellij.lang.Language;
-import com.intellij.openapi.diagnostic.Logger;
 import com.intellij.openapi.editor.Editor;
 import com.intellij.openapi.vfs.VirtualFile;
 import com.intellij.psi.PsiElement;
@@ -35,12 +35,9 @@ import com.redhat.devtools.lsp4ij.LSPIJUtils;
 import com.redhat.devtools.lsp4ij.LanguageServerManager;
 import com.redhat.devtools.lsp4ij.ServerStatus;
 import com.redhat.devtools.lsp4ij.features.AbstractLSPInlayHintsProvider;
-import com.redhat.devtools.lsp4ij.internal.PsiFileChangedException;
 
 @SuppressWarnings("UnstableApiUsage")
 public class TextureHintsProvider extends AbstractLSPInlayHintsProvider {
-
-    private static final Logger log = Logger.getInstance(TextureHintsProvider.class);
 
     private final SettingsKey<NoSettings> key = new SettingsKey<>("GroovyScript.TextureHintsProvider");
     private static final AtomicReference<String> previousFile = new AtomicReference<>("");
@@ -111,7 +108,7 @@ public class TextureHintsProvider extends AbstractLSPInlayHintsProvider {
         if (!path.equals(previousFile.get()) || modStamp != previousSavedModStamp.get())
             handleNewRequest(editor, psiFile, virtualFile, path, modStamp);
 
-        if (waitForResults(psiFile)) return;
+        if (waitForResults()) return;
 
         addResultsToSink(editor, inlayHintsSink);
     }
@@ -119,21 +116,14 @@ public class TextureHintsProvider extends AbstractLSPInlayHintsProvider {
     /**
      * Returns true if exceptional completion, false if success.
      */
-    private boolean waitForResults(PsiFile file) {
-        // noinspection IncorrectCancellationExceptionHandling
+    private boolean waitForResults() {
         try {
-            waitUntilDone(previousResults, file);
+            awaitWithCheckCanceled(previousResults);
 
             if (!isDoneNormally(previousResults)) return true;
-        } catch (PsiFileChangedException e) {
-            // cancel existing request
-            // reduces load on intelliJ, does nothing on LSP
-            if (!previousResults.isDone())
-                previousResults.cancel(true);
-        } catch (CancellationException ignore) {} catch (ExecutionException e) {
-            log.error("Error whilst consuming LSP 'groovyScript/textureDecoration' request", e);
-            return true;
-        }
+        } catch (ProcessCanceledException e) {
+            throw e;
+        } catch (CancellationException ignore) {}
         return false;
     }
 
