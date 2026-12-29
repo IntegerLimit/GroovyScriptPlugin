@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Objects;
 
 import org.eclipse.lsp4j.Range;
-import org.eclipse.lsp4j.util.ToStringBuilder;
+import org.eclipse.lsp4j.jsonrpc.util.ToStringBuilder;
 
 @SuppressWarnings("unused")
 public class GetTextureResponse {

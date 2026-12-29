@@ -4,7 +4,7 @@ import java.util.Objects;
 
 import org.eclipse.lsp4j.TextDocumentIdentifier;
 import org.eclipse.lsp4j.WorkDoneProgressAndPartialResultParams;
-import org.eclipse.lsp4j.util.ToStringBuilder;
+import org.eclipse.lsp4j.jsonrpc.util.ToStringBuilder;
 
 @SuppressWarnings("unused")
 public class GetTextureParams extends WorkDoneProgressAndPartialResultParams {
