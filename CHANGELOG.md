@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-30
+
+- **IntelliJ Version Support**:
+  * Lowest supported version is now 2025.3 (before: 2024.3)
+  * Now supports 2026.3
+- **LSP4IJ Version**: Bumped to 0.31.1
+  * Support for LSP4J 1.0.0
+- Internal dependency updates
+
 ## [0.2.3] - 2025-12-11
 
 - **IntelliJ Version Support**:
@@ -81,7 +90,8 @@ Notice: v0.1.3 has been skipped due to issues with Github Actions.
 - Added texture inlays
 - Added texture inlay tooltips
 
-[Unreleased]: https://github.com/IntegerLimit/GroovyScriptPlugin/compare/v0.2.3...HEAD
+[Unreleased]: https://github.com/IntegerLimit/GroovyScriptPlugin/compare/v0.2.4...HEAD
+[0.2.4]: https://github.com/IntegerLimit/GroovyScriptPlugin/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/IntegerLimit/GroovyScriptPlugin/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/IntegerLimit/GroovyScriptPlugin/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/IntegerLimit/GroovyScriptPlugin/compare/v0.2.0...v0.2.1
